@@ -1,0 +1,47 @@
+﻿@JwtAuthDemo_HostAddress = http://localhost:5045
+@accessToken = ""
+@refreshToken = ""
+
+### 1️⃣ Test default API (WeatherForecast) – just to verify project is running
+
+GET {{JwtAuthDemo_HostAddress}}/weatherforecast
+Accept: application/json
+
+
+### 2️⃣ Register a new user
+POST {{JwtAuthDemo_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "userName": "john",
+  "email": "john@example.com",
+  "password": "John@123"
+}
+
+### 3️⃣ Login (get access & refresh token)
+POST {{JwtAuthDemo_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userNameOrEmail": "john",
+  "password": "John@123"
+}
+
+### Copy the accessToken from above response and paste here manually:
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmZDk4YzkwYS0xZThjLTRhYmItYTdmNC1lNmNmMmFlNzQ0NzMiLCJ1bmlxdWVfbmFtZSI6ImpvaG4iLCJlbWFpbCI6ImpvaG5AZXhhbXBsZS5jb20iLCJleHAiOjE3NjQ0NDU0MDYsImlzcyI6Ikp3dEF1dGhEZW1vIiwiYXVkIjoiSnd0QXV0aERlbW9DbGllbnQifQ.qB1m6SSJwwNc5l1FIoP_nAfrF849TcWOg-xvr8kQI5Q
+
+### 4️⃣ Call protected endpoint /me using JWT
+GET {{JwtAuthDemo_HostAddress}}/api/auth/me
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+
+### 5️⃣ Refresh access token (cookie-based)
+POST {{JwtAuthDemo_HostAddress}}/api/auth/refresh
+Content-Type: application/json
+
+###
+
+### 6️⃣ Logout (clears refresh token)
+POST {{JwtAuthDemo_HostAddress}}/api/auth/logout
+Accept: application/json
